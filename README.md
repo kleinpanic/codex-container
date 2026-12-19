@@ -1,5 +1,7 @@
 # Codex Container
 
+[![CI](https://github.com/kleinpanic/codex-container/actions/workflows/ci.yml/badge.svg)](https://github.com/kleinpanic/codex-container/actions/workflows/ci.yml)
+
 Run the OpenAI Codex CLI in a clean, repeatable Docker environment with workspace mounting, automatic `.env` injection, and persistent Codex config/state.
 
 This repo gives you a single command (`codex-container`) that behaves like a persistent Codex runtime you can use across projects without polluting your host machine.
@@ -410,18 +412,22 @@ Tip: keep project-specific secrets out of this file and use `.env` instead.
 
 ```
 codex-container/
-├── Dockerfile
-├── Dockerfile.agent
-├── VERSION
-├── CHANGELOG.md
+├── codex-container          # main wrapper CLI
+├── entrypoint.sh            # container entrypoint (user mapping, config, git/ssh)
+├── Dockerfile               # runtime image (Alpine + Node + Codex CLI)
+├── Dockerfile.agent         # agent image (docker-cli based)
 ├── docker-compose.yml
-├── codex-container
-├── entrypoint.sh
-├── codex.config.toml
-├── completions/
 ├── Makefile
+├── VERSION
+├── codex.config.toml        # default Codex config template
+├── .env.example
+├── completions/             # bash + zsh completions
+├── scripts/                 # smoke, no-docker, version-check, agent-smoke
+├── .github/workflows/       # ci.yml, release.yml
+├── CHANGELOG.md
+├── USAGE.md
 ├── SETUP_GUIDE.txt
-├── scripts/agent-smoke.sh
+├── LICENSE
 └── README.md
 ```
 

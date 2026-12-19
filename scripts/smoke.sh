@@ -191,7 +191,7 @@ if [ "$collision_status" -eq 0 ]; then
     dump_smoke_diagnostics
     exit 1
 fi
-if ! printf '%s\n' "$collision_output" | grep -F -q "Container name collision"; then
+if ! grep -F -q "Container name collision" <<<"$collision_output"; then
     echo "Expected name collision error message" >&2
     printf '%s\n' "$collision_output" >&2
     dump_smoke_diagnostics

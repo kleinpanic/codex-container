@@ -11,9 +11,9 @@ if ! "$codex" --help >/dev/null; then
 fi
 
 help_output="$($codex --help)"
-printf '%s\n' "$help_output" | grep -F -q "prune-images"
-printf '%s\n' "$help_output" | grep -F -q -- "--allow-docker"
-printf '%s\n' "$help_output" | grep -F -q -- "--dry-run"
+grep -F -q "prune-images" <<<"$help_output"
+grep -F -q -- "--allow-docker" <<<"$help_output"
+grep -F -q -- "--dry-run" <<<"$help_output"
 
 if ! "$codex" --version >/dev/null; then
     echo "--version failed" >&2
@@ -47,15 +47,15 @@ repo_version="$(cat "$root_dir/VERSION")"
 trap 'rm -rf "$workspace" "$temp_home"' EXIT
 
 dry_output="$($codex --dry-run -w "$workspace" start)"
-printf '%s\n' "$dry_output" | grep -q "DRY RUN: docker run"
-printf '%s\n' "$dry_output" | grep -q "$workspace:/workspace"
+grep -q "DRY RUN: docker run" <<<"$dry_output"
+grep -q "$workspace:/workspace" <<<"$dry_output"
 
 dry_exec="$($codex --dry-run --name nodocker exec -- ls)"
-printf '%s\n' "$dry_exec" | grep -q "DRY RUN: docker exec"
+grep -q "DRY RUN: docker exec" <<<"$dry_exec"
 
 HOME="$temp_home" PATH="$temp_bin:$PATH" make -s install-user
 version_output="$(HOME="$temp_home" PATH="$temp_bin:$PATH" codex-container --version)"
-printf '%s\n' "$version_output" | grep -F -q "$repo_version"
+grep -F -q "$repo_version" <<<"$version_output"
 HOME="$temp_home" PATH="$temp_bin:$PATH" make -s uninstall-user
 if HOME="$temp_home" PATH="$temp_bin" command -v codex-container >/dev/null 2>&1; then
     echo "install-user uninstall failed" >&2
@@ -64,7 +64,7 @@ fi
 
 HOME="$temp_home" PATH="$temp_bin:$PATH" make -s install-user-copy
 version_output="$(HOME="$temp_home" PATH="$temp_bin:$PATH" codex-container --version)"
-printf '%s\n' "$version_output" | grep -F -q "$repo_version"
+grep -F -q "$repo_version" <<<"$version_output"
 HOME="$temp_home" PATH="$temp_bin:$PATH" make -s uninstall-user
 
 echo "No-docker tests passed"
