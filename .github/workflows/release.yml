@@ -34,7 +34,7 @@ jobs:
           VERSION="${{ steps.version.outputs.VERSION }}"
           sha256sum "dist/codex-container-v${VERSION}.tar.gz" > "dist/codex-container-v${VERSION}.tar.gz.sha256"
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             dist/codex-container-v${{ steps.version.outputs.VERSION }}.tar.gz
