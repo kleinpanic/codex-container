@@ -1,7 +1,7 @@
 # Codex Container Dockerfile
 # Minimal Alpine Linux container with Node.js for OpenAI Codex
 
-FROM alpine:3.19
+FROM alpine:3.25
 
 ARG CODEX_VERSION=dev
 
