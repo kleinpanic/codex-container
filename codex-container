@@ -491,7 +491,7 @@ detect_self_container_id() {
     local id=""
     local line=""
 
-    if [ -n "${HOSTNAME:-}" ] && printf '%s' "$HOSTNAME" | grep -qE '^[0-9a-f]{12,64}$'; then
+    if [ -n "${HOSTNAME:-}" ] && grep -qE '^[0-9a-f]{12,64}$' <<<"$HOSTNAME"; then
         id="$(docker inspect -f '{{.Id}}' "$HOSTNAME" 2>/dev/null || true)"
         if [ -n "$id" ]; then
             echo "$id"
@@ -501,7 +501,7 @@ detect_self_container_id() {
 
     if [ -r /etc/hostname ]; then
         line="$(cat /etc/hostname 2>/dev/null || true)"
-        if printf '%s' "$line" | grep -qE '^[0-9a-f]{12,64}$'; then
+        if grep -qE '^[0-9a-f]{12,64}$' <<<"$line"; then
             id="$(docker inspect -f '{{.Id}}' "$line" 2>/dev/null || true)"
             if [ -n "$id" ]; then
                 echo "$id"
