@@ -1,5 +1,5 @@
 ARG CODEX_VERSION=dev
-FROM docker:29.10.1-cli
+FROM docker:29.10.2-cli
 
 ARG CODEX_VERSION
 LABEL org.opencontainers.image.title="codex-container-agent"
